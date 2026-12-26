@@ -1,0 +1,35 @@
+.skills{--u:min(.13889vw,.2083vh);--mx:0px;--my:0px;position:relative;isolation:isolate;overflow:hidden;height:max(100vh,calc(480*var(--u)));background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--wave) 35%,transparent),transparent 70%)}
+.skills::before,.skills::after{content:"";position:absolute;z-index:-1;width:55%;height:16%;border-radius:50%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 40%,transparent),transparent);rotate:-18deg;filter:blur(8px)}
+.skills::before{right:-15%;top:9%}.skills::after{left:-12%;bottom:0;rotate:12deg}
+.sbox{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(720*var(--u));height:calc(480*var(--u))}
+.sbox>*{position:absolute}
+.shead{left:0;right:0;top:calc(30*var(--u));text-align:center}
+.shead i{display:block;font-style:normal;color:var(--acc);font-size:calc(17*var(--u));line-height:1}
+.shead i::before,.shead i::after{content:"";display:inline-block;width:calc(48*var(--u));height:1px;margin:0 calc(8*var(--u));vertical-align:middle;background:var(--line)}
+.shead h2{font:500 calc(47*var(--u))/1.25 'Noto Serif Display',serif}
+.shead p{font-size:calc(9*var(--u));opacity:.8;margin-top:calc(6*var(--u))}
+.sk{top:calc(170*var(--u));width:calc(213*var(--u));height:calc(238*var(--u));text-align:center;border:1px solid var(--line);border-radius:calc(19*var(--u));background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 24%,transparent),var(--glass) 45%,color-mix(in srgb,var(--acc) 18%,transparent));backdrop-filter:blur(10px);transition:opacity .9s var(--d),transform .9s var(--d),translate .4s,box-shadow .4s,border-color .4s}
+.sk:nth-of-type(1){left:calc(31*var(--u))}.sk:nth-of-type(2){left:calc(254*var(--u))}.sk:nth-of-type(3){left:calc(477*var(--u))}
+.sk:hover{translate:0 -7px;border-color:var(--acc);box-shadow:0 12px 40px color-mix(in srgb,var(--acc) 40%,transparent)}
+.ic{height:calc(92*var(--u));margin-top:calc(8*var(--u));translate:var(--mx) var(--my);transition:translate .6s ease-out}
+.ic img{width:100%;height:100%;object-fit:contain;animation:hov 7s ease-in-out infinite}
+.sk:nth-of-type(2) .ic img{animation-delay:-2.3s}.sk:nth-of-type(3) .ic img{animation-delay:-4.6s}
+.sk h3{font:600 calc(12.5*var(--u)) 'Noto Serif Display',serif;margin-top:calc(2*var(--u))}
+.sk h3::after{content:"✦";display:block;width:70%;margin:calc(3*var(--u)) auto;font-size:calc(9*var(--u));color:var(--acc);background:linear-gradient(var(--line),var(--line)) left/40% 1px no-repeat,linear-gradient(var(--line),var(--line)) right/40% 1px no-repeat}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(6*var(--u));padding:calc(3*var(--u)) calc(8*var(--u))}
+.sk li{opacity:0;transform:translateY(10px);padding:calc(5*var(--u)) calc(11*var(--u));border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:calc(9*var(--u));font-weight:400;transition:opacity .5s var(--p),transform .5s var(--p),translate .25s,box-shadow .25s}
+.sk li:hover{translate:0 -3px;box-shadow:0 0 14px var(--acc)}
+.deco{translate:var(--mx) var(--my);transition:translate .8s ease-out}
+.deco img{width:100%;display:block;animation:hov 9s ease-in-out infinite;animation-delay:var(--t)}
+.sv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--d,0s),transform .9s var(--d,0s)}
+.skills.on .sv,.skills.on li{opacity:1;transform:none}
+@keyframes hov{50%{transform:translateY(-6px)}}
+@media (max-width:1000px),(max-aspect-ratio:1/1){
+ .skills{height:auto;padding:56px 18px}
+ .sbox{position:static;translate:none;width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+ .sbox>*{position:relative}.sbox>.deco{display:none}
+ .shead{top:0;width:100%}.shead h2{font-size:clamp(34px,9vw,56px)}.shead p{font-size:14px}.shead i{font-size:20px}
+ .sbox>.sk{left:auto;top:0;width:100%;max-width:330px;height:auto;padding:8px 0 20px}
+ .ic{height:130px}.sk h3{font-size:19px}.sk h3::after{font-size:12px}.sk ul{gap:8px;padding:6px 14px}.sk li{font-size:13px;padding:7px 14px}
+}
+.sk.sv{transition:opacity .9s var(--d),transform .9s var(--d),translate .4s,box-shadow .4s,border-color .4s}
